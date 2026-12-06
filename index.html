@@ -786,6 +786,9 @@ Am 4. Mai befiehlt Dönitz „Regenbogen“ (Selbstversenkung aller Boote), wide
         // Programmversion (seit 1.5.0, Nutzerentscheidung 19.11.2026): bei jedem Release gleich der neuesten Version in
         // CHANGELOG.md setzen (tests/app_version.py prüft das). Getrennt von WIDGET_VERSION, das faktisch die Prompt-Version ist.
         const APP_VERSION = "1.5.0";
+        // Kennung gegenüber dem Companion-Server (Issue #30, Server-Spec docs/specs/verbraucher-kennung.md): an jede Anfrage
+        // als Abfrageparameter client und client_version. Ein älterer Server übergeht sie.
+        const SERVER_CLIENT_NAME = "enigma";
         
         // ==============================================
         // SAFETY_RULES – NICHT EDITIERBAR
@@ -2514,7 +2517,7 @@ Zusammenfassung (nur Fakten: Sichtungen, Befehle, Ergebnisse):`;
 
         function connectChat() {
             if (!chatEnabled) return;
-            const url = `${chatServerUrl}/api/bdu/stream`;
+            const url = serverUrl("/api/bdu/stream");
             setChatStatus("verbinde …", '#ffb84d');
             let es;
             try {
@@ -2558,9 +2561,15 @@ Zusammenfassung (nur Fakten: Sichtungen, Befehle, Ergebnisse):`;
             };
         }
 
+        // Adresse eines Server-Endpunkts mit Kennung des Widgets (Name und Programmversion)
+        function serverUrl(path) {
+            const sep = path.includes("?") ? "&" : "?";
+            return `${chatServerUrl}${path}${sep}client=${encodeURIComponent(SERVER_CLIENT_NAME)}&client_version=${encodeURIComponent(APP_VERSION)}`;
+        }
+
         async function postChatResult(body) {
             try {
-                const res = await fetch(`${chatServerUrl}/api/bdu/answer`, {
+                const res = await fetch(serverUrl("/api/bdu/answer"), {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(body)
