@@ -49,10 +49,11 @@ with sync_playwright() as p:
     pg.goto(WIDGET); pg.wait_for_timeout(800)
     check("Ohne Chat-Modus keine Anfrage an den Server", not server_calls, server_calls)
 
-    # Mit Chat-Modus
-    pg.evaluate("localStorage.setItem('bdu_chat_enabled','true'); localStorage.setItem('bdu_chat_server_url','http://localhost:3000')")
-    pg.reload()
-    pg.wait_for_function("() => true"); pg.wait_for_timeout(300)
+    # Mit Chat-Modus: eigene Seite, Einstellungen vor dem Laden gesetzt (kein Neuladen, siehe tests/README.md)
+    pg.close()
+    pg = b.new_page(); pg.route("**/*", handle); pg.on("pageerror", lambda e: errs.append(str(e)))
+    pg.add_init_script("localStorage.setItem('bdu_api_key','K'); localStorage.setItem('bdu_chat_enabled','true'); localStorage.setItem('bdu_chat_server_url','http://localhost:3000');")
+    pg.goto(WIDGET); pg.wait_for_timeout(300)
     ok = False
     for _ in range(40):
         if any(c[1] == "/api/bdu/answer" and c[0] == "POST" for c in server_calls): ok = True; break
