@@ -1,7 +1,7 @@
 """Laufzeittest des BdU-Widgets mit simulierter Gemini- und OpenAI-API (keine echten Aufrufe)."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _common import ROOT, WIDGET, BENCH, EXAMPLE, BEEP, OUT, EXPORT_NOKEY, EXPORT_TEST
+from _common import ROOT, WIDGET, BENCH, EXAMPLE, BEEP, OUT, EXPORT_NOKEY, EXPORT_TEST, reload_keeping_storage
 import json, sys
 from playwright.sync_api import sync_playwright
 
@@ -117,8 +117,9 @@ with sync_playwright() as p:
     idx = page.evaluate("lastSummaryIndex")
     check("Zusammenfassung nach 10 Einträgen, 6 zusammengefasst", hist_len == 10 and "Kontakt gemeldet" in summ and idx == 6 and len(gen_calls("Fasse folgende")) == 1, f"len={hist_len} idx={idx} summ={summ!r}")
 
-    # 5) Neuladen stellt Verlauf als Text wieder her
-    page.reload(); page.wait_for_timeout(300)
+    # 5) Neuladen stellt Verlauf als Text wieder her (reload_keeping_storage: headless Chromium verliert bei file://
+    #    gelegentlich den localStorage beim Neuladen – Testumgebung, nicht das Widget)
+    reload_keeping_storage(page, wait_ms=300)
     restored = page.locator("#chat-log .msg-bdu").first
     check("Wiederherstellung ohne HTML, mit <br>", restored.locator("b").count() == 0 and restored.locator("br").count() == 1 and "<b>X</b>" in restored.inner_text())
     check("Wiederherstellung: 10 Einträge", page.locator("#chat-log > div").count() == 10)

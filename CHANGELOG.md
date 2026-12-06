@@ -5,19 +5,20 @@ Frühere lokale Dateistände (u. a. `enigma_radio_wood.html`, `Stable3-uboat-wid
 
 **Zur Zählung:** Die Release-Version (Git-Tag) und die Konstante `WIDGET_VERSION` im Code sind verschiedene Dinge. Das Release `v1.0` enthält `WIDGET_VERSION = "3.0"`. `WIDGET_VERSION` steuert, wann der gespeicherte Persönlichkeits-Prompt durch den neuen Standard ersetzt wird (siehe `docs/ARCHITEKTUR.md`).
 
-## [1.5.0] - 2026-11-19
+## [1.5.0] - 2026-12-06
 
-Mehr Rollenspiel bei Störungen und automatisches Weiterfunken, wenn das Tageskontingent aufgebraucht ist. Tests: `python tests/run_all.py`, alle bestanden (neu Funkmaat 28, Programmversion 7; Regression 30, Export/Import 25, ohne Browser-Dialoge 22, Gemini-Teile 9, Chat-Bereich 7, Funkspruch-Paare 15, Verdichten 42, Kopfzeile 13, Spaßfilter-Test 25, zweites Modell 16, Benchmark 50 und 52). Prompt, Gedächtnis, Design, Audiodateien und `WIDGET_VERSION` („3.0“) unverändert.
+Mehr Rollenspiel bei Störungen und automatisches Weiterfunken, wenn das Tageskontingent aufgebraucht ist. Tests: `python tests/run_all.py`, alle bestanden (neu Funkmaat 28, Programmversion 7, Server-Kennung 7; Regression 30, Export/Import 25, ohne Browser-Dialoge 22, Gemini-Teile 9, Chat-Bereich 7, Funkspruch-Paare 15, Verdichten 42, Kopfzeile 13, Spaßfilter-Test 25, zweites Modell 16, Benchmark 50 und 52). Prompt, Gedächtnis, Design, Audiodateien und `WIDGET_VERSION` („3.0“) unverändert.
 
 ### Added
 - **Zweitfrequenz:** Ist das Tageskontingent des aktiven Modells aufgebraucht, wechselt das Widget von selbst auf das zweite Modell und schickt den Funkspruch dort sofort noch einmal – im Display steht nur „Funkmaat: Funkfrequenz gestört, wechsele auf Zweitfrequenz.“ und danach die Antwort. Das gilt bis zum Neuladen oder SPEICHERN; die Anzeige unten am Funkgerät zeigt so lange das genutzte Modell. Ist auch das zweite Modell erschöpft: „Funkmaat: Sendeanlage unklar, Meldung wiederholt nicht durchgekommen und unbestätigt.“
 - Einstellungen, Token-Schätzung: neue Zeile „Letzte Störung“ mit Uhrzeit, Modell und technischer Meldung, bei aktiver Zweitfrequenz mit Hinweis darauf.
-- Programmversion `APP_VERSION` im Code (Startmeldung der Konsole, Feld `appVersion` im Export), getrennt von `WIDGET_VERSION`, das die Prompt-Version bleibt. Vorbereitung dafür, dass sich das Widget im Chat-Modus mit Name und Version beim Companion-Server meldet.
+- Programmversion `APP_VERSION` im Code (Startmeldung der Konsole, Feld `appVersion` im Export), getrennt von `WIDGET_VERSION`, das die Prompt-Version bleibt. Im Chat-Modus meldet sich das Widget damit beim Companion-Server: Jede Anfrage trägt `client=enigma` und `client_version` (Issue #30), die Webkonsole des Servers zeigt das Widget dann mit Licht und Version. Ein älterer Server übergeht die Angabe.
 
 ### Changed
 - Hinweise und Störungen im Display kommen vom **Funkmaat** in der Sprache der Zeit statt als „[SYS] …“ mit englischer Fehlermeldung, z. B. „Funkmaat: In KTB notiert, Lagemeldung weitergegeben: …“, „Funkmaat: Code-Schlüssel passt nicht, bitte Codebuch und Einstellungen der Funkanlage überprüfen!“ oder bei Überlastung von Google „Funkmaat: Frequenz nicht sicher, verdächtige Aktivitäten, Feind peilt vermutlich ein …“. Die technische Ursache steht in den Einstellungen unter „Letzte Störung“. Wortlaut: `docs/specs/funkmaat-zweitfrequenz.md`.
 
 ### Documentation
+- `AGENTS.md`: Server-Repository und Repositories anderer Widgets sind für Sessions dieses Repositorys nur lesbar; Bedarf beim Server als Issue „Serveranforderung“ (Issue #29). README verweist für die Schnittstelle auf die Verbraucher-Doku des Servers.
 - `ANLEITUNG.md`: Fehlertabelle mit den neuen Funkmaat-Meldungen, Abschnitt Zweitfrequenz.
 - Chat-Modus (README, ANLEITUNG, Spec): Empfehlung eines Datenschutzhinweises für Zuschauer mit Beispieltext, weil `!BdU` Zuschauertexte an den KI-Anbieter weitergibt; Zwei-Faktor-Authentifizierung für ein antwortendes Bot-Konto mit Moderatorrechten.
 

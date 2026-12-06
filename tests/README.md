@@ -30,6 +30,7 @@ Einzelne Tests: `python tests/<name>.py`.
 | `spassfilter.py` | Spaßfilter-Test (`benchmark/spassfilter.html`): Prompt-Funktionen wortgleich zum Widget, Anfrage identisch, Ablauf und Auswertung, Export ohne Schlüssel |
 | `secondary_model.py` | Zweites Modell für Chat-Antworten und Zusammenfassungen: Zuordnung je Zweck (Gemini und Universal), Speichern, Neuladen, Export/Import, RESET |
 | `app_version.py` | `APP_VERSION` gleich der neuesten Version im CHANGELOG, in Konsole und Export |
+| `server_kennung.py` | Kennung `client=enigma` und `client_version` an Strom und Antwort des Chat-Modus; ohne Chat-Modus keine Anfrage (Issue #30) |
 | `history_pairs.py` | „LETZTEN FUNKSPRUCH LÖSCHEN“ entfernt Meldung und Antwort als Paar (BUGS B19) |
 | `benchmark_gemini.py` | Benchmark: Anfrage identisch zum Widget (Gemini), Kontingent, Fortsetzen, Blindbewertung, Export |
 | `benchmark_providers.py` | Benchmark: Groq, OpenRouter, Mistral, eigene Adresse; Anfrage identisch zu `callUniversal` |
@@ -38,4 +39,4 @@ Nicht enthalten: der Ende-zu-Ende-Test mit dem Companion-Server (braucht dessen 
 
 Neue Funktionen bekommen einen eigenen Test hier und einen Eintrag in `run_all.py`.
 
-Hinweis: Headless Chromium verliert bei `file://`-Seiten gelegentlich den gesamten `localStorage` beim Neuladen (Testumgebung, nicht das Widget). Tests, die das Neuladen prüfen, nutzen `reload_keeping_storage` aus `_common.py` (erkennt den Verlust über einen Merker und lädt erneut) oder prüfen die Wiederherstellung direkt.
+Hinweis: Headless Chromium verliert bei `file://`-Seiten gelegentlich den gesamten `localStorage` beim Neuladen (Testumgebung, nicht das Widget). Tests, die das Neuladen prüfen (u. a. `widget_regression.py`, `secondary_model.py`, `funkmaat.py`), nutzen `reload_keeping_storage` aus `_common.py` (erkennt den Verlust über einen Merker und lädt erneut) oder prüfen die Wiederherstellung direkt.

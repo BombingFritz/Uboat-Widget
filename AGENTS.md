@@ -1,5 +1,7 @@
 # Regeln für KI-Assistenten
 
+- Das Server-Repository (`BombingFritz/Twitch-Companion-JS-server`) und die Repositories anderer Widgets sind für Inhalte nur lesbar: kein Code, keine Spec, keine Doku. Einziger Schreibweg dort ist ein neues Issue oder ein Kommentar in einem passenden Issue.
+- Braucht das Widget etwas Neues vom Server (Feld, Ereignis, Endpoint), im Server-Repository ein Issue nach der Vorlage „Serveranforderung“ anlegen, nicht hier erfinden.
 - Vor Änderungen `docs/ARCHITEKTUR.md`, `docs/adr/`, `docs/BUGS.md` und `docs/OFFEN.md` lesen.
 - Bei Konflikt mit einem ADR erst nachfragen.
 - Referenz ist immer `index.html` im aktuellen Stand von `main`. Lokale Arbeitskopien mit anderem Stand sind keine Referenz.

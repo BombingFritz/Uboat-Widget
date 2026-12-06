@@ -103,7 +103,7 @@ Der Speicher hängt an der Herkunft der Seite. In OBS sind „Lokale Datei“ (`
 | Gemini | `GET /v1beta/models` | Modellliste (auch im Universal-Modus, siehe `docs/BUGS.md`) |
 | Gemini | `POST /v1beta/models/{model}:generateContent` | Antwort und Zusammenfassung |
 | OpenAI-kompatibel | `POST {base}/v1/chat/completions` | Antwort und Zusammenfassung |
-| Companion-Server (nur Chat-Modus) | `GET {server}/api/bdu/stream` (Server-Sent Events, Ereignis `request` mit `{id, text}`) | Chat-Anfragen empfangen |
-| Companion-Server (nur Chat-Modus) | `POST {server}/api/bdu/answer` mit `{id, status: ok/quota/error, text?, error?}` | Antwort oder Fehler melden |
+| Companion-Server (nur Chat-Modus) | `GET {server}/api/bdu/stream?client=enigma&client_version=<APP_VERSION>` (Server-Sent Events, Ereignis `request` mit `{id, text}`) | Chat-Anfragen empfangen |
+| Companion-Server (nur Chat-Modus) | `POST {server}/api/bdu/answer?client=enigma&client_version=<APP_VERSION>` mit `{id, status: ok/quota/error, text?, error?}` | Antwort oder Fehler melden |
 
-Ohne Chat-Modus kein Kontakt zum Companion-Server und keine Twitch-Anbindung. Im Chat-Modus kennt das Widget keine Twitch-Zugangsdaten; Limits, Funkstille und Chat-Versand liegen im Server (ADR 0004).
+Jede Anfrage an den Server trägt seit 1.5.0 die Kennung `client=enigma` und `client_version` = `APP_VERSION` (`serverUrl`, Issue #30; Vertrag: Server-Spec `docs/specs/verbraucher-kennung.md`). Ein älterer Server übergeht die Parameter. Ohne Chat-Modus kein Kontakt zum Companion-Server und keine Twitch-Anbindung. Im Chat-Modus kennt das Widget keine Twitch-Zugangsdaten; Limits, Funkstille und Chat-Versand liegen im Server (ADR 0004).

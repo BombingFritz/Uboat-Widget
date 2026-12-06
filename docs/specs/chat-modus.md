@@ -16,6 +16,7 @@ Funksprüche aus dem Twitch-Chat im Hintergrund vom BdU beantworten lassen, mit 
 - Bei aktivem Schalter öffnet das Widget eine Server-Sent-Events-Verbindung zu `<Server>/api/bdu/stream` und hält sie offen. Wiederverbindung macht der Browser selbst (Server setzt `retry: 5000`); gibt er auf (z. B. Ablehnung), versucht es das Widget nach 15 s erneut. Ist der Server nicht erreichbar: keine Meldung im Display, nur Konsole und Statusanzeige.
 - Speichern der Einstellungen verbindet bzw. trennt sofort.
 - Ohne aktiven Schalter keine Verbindung und keine Anfrage an den Server.
+- Kennung (seit 1.5.0, Issue #30): Strom und Antwort tragen die Abfrageparameter `client=enigma` und `client_version` = `APP_VERSION`, damit die Webkonsole des Servers das Widget mit Version anzeigt. Vertrag: Server-Spec `docs/specs/verbraucher-kennung.md`; ein älterer Server übergeht die Parameter.
 
 ### Verarbeitung einer Chat-Anfrage
 1. Der Server schickt `{id, text}` (Text bereits gekürzt, ohne `!BdU`, ohne Absender).
